@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kalpana Patil — Salesforce Developer focused on Apex, Lightning Web Components, API integrations and Salesforce–NetSuite modernization.">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Kalpana Patil | Salesforce Developer & Integration</title>
+  <style>
+    :root{
+      --page:#f7f8fa;--surface:#ffffff;--ink:#17263d;--muted:#64748b;
+      --subtle:#8a96a8;--line:#e2e7ee;--blue:#285da8;--blue-dark:#1d477f;
+      --blue-soft:#edf3fb;--navy-soft:#e9eef5;--green:#2e6b58;
+      --max:1160px;--radius:18px;--shadow:0 12px 34px rgba(23,38,61,.055)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .container{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(247,248,250,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,231,238,.9)}
+    .header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:inline-flex;align-items:center;gap:.34em;white-space:nowrap;font-size:15px;font-weight:850;letter-spacing:.105em;line-height:1;color:var(--ink)}
+    .brand span{display:inline-block}
+    .nav{display:flex;align-items:center;gap:30px;color:#536176;font-size:13px;font-weight:650}
+    .nav a{transition:color .2s ease}
+    .nav a:hover,.nav a:focus-visible{color:var(--blue)}
+    .nav-cta{padding:10px 15px;border:1px solid #cbd5e1;border-radius:999px;color:var(--ink)!important}
+    .nav-cta:hover{background:var(--blue-soft);border-color:#b8cbe3}
+    .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;color:var(--ink)}
+    .hero{padding:92px 0 78px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.75fr);gap:70px;align-items:center}
+    .eyebrow,.section-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--blue)}
+    .eyebrow{display:flex;align-items:center;gap:10px}
+    .eyebrow:before{content:"";width:26px;height:2px;background:var(--blue)}
+    h1{font-size:clamp(44px,6vw,72px);line-height:1.035;letter-spacing:-.065em;font-weight:720;max-width:760px;margin:20px 0 22px}
+    .hero-copy{max-width:700px;color:#58677d;font-size:18px;line-height:1.75;margin:0}
+    .hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:750;transition:transform .2s ease,background .2s ease}
+    .button:hover{background:#263d5c;transform:translateY(-1px)}
+    .button.secondary{background:transparent;color:var(--ink);border-color:#c7d0dc}
+    .button.secondary:hover{background:#fff}
+    .hero-aside{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:var(--shadow)}
+    .aside-location{display:none}
+    .initials{display:none}
+    .aside-top strong{display:block;font-size:14px}
+    .aside-top span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    .credential{padding:21px 0 18px}
+    .credential-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle);font-weight:800}
+    .credential strong{display:block;font-size:20px;line-height:1.35;margin-top:7px}
+    .credential small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+    .focus-list{border-top:1px solid var(--line);padding-top:17px;display:grid;gap:11px}
+    .focus-row{display:flex;align-items:center;gap:10px;color:#526176;font-size:12px;font-weight:650}
+    .dot{width:7px;height:7px;background:var(--blue);border-radius:50%;flex:0 0 7px}
+    .quick-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+    .fact{padding:17px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+    .fact strong{display:block;font-size:23px;letter-spacing:-.04em;color:var(--blue)}
+    .fact span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+    .section{padding:82px 0;border-top:1px solid var(--line)}
+    .section-heading{display:grid;grid-template-columns:220px minmax(0,1fr);gap:38px;align-items:start;margin-bottom:34px}
+    .section-kicker{padding-top:8px}
+    h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.05em;margin:0;font-weight:700}
+    .section-lead{max-width:720px;color:var(--muted);font-size:16px;line-height:1.7;margin:12px 0 0}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .skill-card{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-height:176px}
+    .skill-icon{width:38px;height:38px;border-radius:11px;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue);font-weight:850;font-size:14px;margin-bottom:18px}
+    .skill-card h3{font-size:16px;letter-spacing:-.02em;margin:0 0 8px}
+    .skill-card p{font-size:13px;line-height:1.75;color:var(--muted);margin:0}
+    .project-main{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+    .project-top{padding:32px 34px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+    .project-type{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:850}
+    .project-top h3{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.045em;margin:9px 0 10px}
+    .project-top p{font-size:14px;color:var(--muted);line-height:1.75;max-width:760px;margin:0}
+    .project-tags{display:flex;flex-wrap:wrap;gap:7px;max-width:230px;justify-content:flex-end}
+    .tag{border:1px solid #d7e0eb;background:#fbfcfe;color:#4e6078;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap}
+    .project-body{padding:0 34px 30px}
+    .work-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:32px;padding-top:25px;border-top:1px solid var(--line)}
+    .work-grid h4{font-size:13px;margin:0 0 13px}
+
+
+    .case-study-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:850;margin-bottom:8px}
+    .case-study-copy h4{font-size:16px;margin:0 0 10px}
+    .approach-list{display:grid;gap:14px;margin-top:20px}
+    .approach-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:start}
+    .approach-index{width:27px;height:27px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:10px;font-weight:850}
+    .approach-item strong{display:block;font-size:12px;color:var(--ink);margin:1px 0 3px}
+    .approach-item p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+    .issue-summary{font-size:14px;line-height:1.8;color:var(--muted);margin:0;max-width:760px}
+    .issue-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+    .issue-list li{display:grid;grid-template-columns:18px 1fr;gap:10px;color:#536176;font-size:13px;line-height:1.6}
+    .check{width:18px;height:18px;border-radius:50%;background:#edf5f1;color:var(--green);display:grid;place-items:center;font-size:11px;font-weight:900;margin-top:1px}
+    .impact-panel{background:#f5f8fc;border:1px solid #e5ebf3;border-radius:15px;padding:20px}
+    .impact-panel h4{margin-bottom:15px}
+    .impact-numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .impact-number strong{display:block;font-size:28px;line-height:1.1;letter-spacing:-.05em;color:var(--blue)}
+    .impact-number span{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin-top:6px}
+    .architecture{padding:25px 34px 30px;background:#f8fafc;border-top:1px solid var(--line)}
+    .architecture-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:18px}
+    .architecture-head h4{font-size:13px;margin:0}
+    .architecture-head span{font-size:11px;color:var(--muted)}
+    .flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;gap:7px}
+    .flow-step{background:#fff;border:1px solid #dfe6ef;border-radius:12px;padding:15px 12px;min-width:0}
+    .flow-step small{display:block;font-size:9px;letter-spacing:.13em;color:var(--blue);font-weight:850;text-transform:uppercase}
+    .flow-step strong{display:block;font-size:13px;margin-top:6px}
+    .flow-step span{display:block;font-size:10px;color:var(--muted);line-height:1.5;margin-top:4px}
+    .flow-arrow{display:grid;place-items:center;color:#8da4c1;font-size:19px;font-weight:700}
+    .other-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+    .mini-project{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+    .mini-project .project-type{display:block;margin-bottom:9px}
+    .mini-project h3{font-size:19px;letter-spacing:-.03em;margin:0 0 8px}
+    .mini-project p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+    .mini-project .tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+    .timeline{display:grid;gap:0;border-top:1px solid var(--line)}
+    .timeline-item{display:grid;grid-template-columns:220px minmax(0,1fr);gap:38px;padding:23px 0;border-bottom:1px solid var(--line)}
+    .timeline-date{font-size:11px;letter-spacing:.08em;color:var(--blue);font-weight:800;padding-top:4px}
+    .timeline-content h3{font-size:16px;margin:0 0 4px;letter-spacing:-.02em}
+    .timeline-content .place{font-size:12px;color:var(--subtle);margin-bottom:7px}
+    .timeline-content p{font-size:13px;color:var(--muted);line-height:1.7;margin:0;max-width:760px}
+    .education-card{margin-top:24px;padding:22px 24px;background:var(--blue-soft);border:1px solid #dce7f4;border-radius:15px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:center}
+    .education-card .label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:850;color:var(--blue)}
+    .education-card strong{display:block;font-size:15px}
+    .education-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .contact-section{padding-bottom:90px}
+    .contact-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:42px;padding:36px;background:var(--ink);border-radius:22px;color:#fff}
+    .contact-copy .section-kicker{color:#a9c6ee}
+    .contact-copy h2{font-size:clamp(30px,4vw,42px);margin-top:14px}
+    .contact-copy p{color:#c0cad8;font-size:14px;line-height:1.75;max-width:420px;margin:14px 0 24px}
+    .social-links{display:flex;flex-wrap:wrap;gap:18px}
+    .social-links a{font-size:12px;font-weight:750;color:#fff;border-bottom:1px solid #7f91a9;padding-bottom:3px}
+    .contact-form{background:#fff;color:var(--ink);border-radius:15px;padding:23px}
+    .form-row{display:grid;gap:6px;margin-bottom:14px}
+    .form-row label{font-size:11px;font-weight:750;color:#394a61}
+    .form-row input,.form-row textarea{width:100%;border:1px solid #d7dee7;border-radius:9px;background:#fbfcfe;padding:11px 12px;color:var(--ink);font-size:13px;outline:none}
+    .form-row input:focus,.form-row textarea:focus{border-color:#6d93c3;box-shadow:0 0 0 3px rgba(40,93,168,.11)}
+    .form-row textarea{resize:vertical;min-height:110px}
+    .form-submit{width:100%;border:0;cursor:pointer;margin-top:2px}
+    .form-status{font-size:11px;color:var(--muted);line-height:1.5;margin:11px 0 0}
+    .honeypot{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+    footer{padding:23px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .footer-brand{font-weight:800;letter-spacing:.08em;color:var(--ink)}
+    :focus-visible{outline:3px solid rgba(40,93,168,.4);outline-offset:3px;border-radius:4px}
+    @media(max-width:900px){
+      .hero{gap:34px;grid-template-columns:minmax(0,1.3fr) minmax(250px,.8fr)}
+      .section-heading{grid-template-columns:170px minmax(0,1fr);gap:25px}
+      .project-top{grid-template-columns:1fr}.project-tags{justify-content:flex-start;max-width:none}
+      .work-grid{grid-template-columns:1fr}
+      .timeline-item{grid-template-columns:170px minmax(0,1fr);gap:25px}
+      .contact-card{gap:26px;padding:28px}
+    }
+    @media(max-width:700px){
+      .container{width:min(100% - 36px,var(--max))}
+      .header-inner{height:68px}
+      .menu-toggle{display:inline-flex}
+      .nav{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:var(--page);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+      .nav.open{display:flex}
+      .nav a{padding:12px 4px;border-bottom:1px solid var(--line)}
+      .nav .nav-cta{margin-top:12px;text-align:center;border:1px solid #cbd5e1}
+      .hero{grid-template-columns:1fr;padding:66px 0 56px;gap:30px}
+      h1{font-size:clamp(42px,11vw,60px)}
+      .hero-copy{font-size:16px}
+      .hero-aside{max-width:520px}
+      .quick-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      .fact{padding:13px 12px}.fact strong{font-size:20px}.fact span{font-size:10px}
+      .section{padding:62px 0}
+      .section-heading{grid-template-columns:1fr;gap:9px;margin-bottom:25px}
+      .section-kicker{padding-top:0}
+      .skills-grid{grid-template-columns:1fr}
+      .skill-card{min-height:0}
+      .project-top{padding:25px 22px 20px}
+      .project-body{padding:0 22px 24px}
+      .architecture{padding:22px}
+      .flow{grid-template-columns:1fr;gap:7px}
+      .flow-arrow{transform:rotate(90deg);height:15px}
+      .other-projects{grid-template-columns:1fr}
+      .timeline-item{grid-template-columns:1fr;gap:7px;padding:19px 0}
+      .education-card{grid-template-columns:1fr;gap:8px}
+      .contact-card{grid-template-columns:1fr;padding:25px 20px;gap:25px}
+      .contact-form{padding:19px}
+    }
+    @media(max-width:390px){
+      .container{width:calc(100% - 30px)}
+      .quick-facts{grid-template-columns:1fr}
+      .fact{display:flex;align-items:center;gap:12px}
+      .fact span{margin:0}
+      .hero-actions .button{width:100%}
+      .impact-numbers{grid-template-columns:1fr 1fr}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Kalpana Patil, home"><span>KALPANA</span><span>PATIL</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#skills">Skills</a><a href="#work">Selected work</a><a href="#experience">Experience</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="container hero" aria-labelledby="hero-title">
+    <div>
+      <div class="eyebrow">Salesforce Developer&nbsp; · &nbsp;Integration</div>
+      <h1 id="hero-title">Building Salesforce solutions that work reliably.</h1>
+      <p class="hero-copy">I’m Kalpana, a Salesforce Developer with 3+ years of hands-on experience across Apex, Lightning Web Components, SOQL and API integrations. My current work focuses on Salesforce–NetSuite integration modernization, data quality and end-to-end synchronization.</p>
+      <div class="hero-actions">
+        <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+        <a class="button secondary" href="https://www.linkedin.com/in/kalpana-patil-87aa0025b/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+      </div>
+
+    </div>
+    <aside class="hero-aside" aria-label="Location and certification">
+      
+      <div class="credential">
+        <div class="credential-label">Salesforce certification</div>
+        <strong>Platform Developer I</strong>
+        <small>Salesforce Certified · Issued October 2026</small>
+      </div>
+
+    </aside>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-heading"><div class="section-kicker">Core skills</div><div><h2>Technical strengths</h2><p class="section-lead">A practical mix of Salesforce development, integration work and backend automation.</p></div></div>
+      <div class="skills-grid">
+        <article class="skill-card"><div class="skill-icon" aria-hidden="true">SF</div><h3>Salesforce development</h3><p>Apex, Lightning Web Components (LWC), SOQL and Salesforce administration.</p></article>
+        <article class="skill-card"><div class="skill-icon" aria-hidden="true">API</div><h3>Integration & data</h3><p>REST APIs, SOAP APIs, SuiteQL, JSON, Salesforce–NetSuite integration, data transformation and synchronization.</p></article>
+        <article class="skill-card"><div class="skill-icon" aria-hidden="true">PY</div><h3>Backend & automation</h3><p>Python, JavaScript, Playwright, AI-assisted test workflows, Git and Salesforce CLI.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-heading"><div class="section-kicker">Selected work</div><div><h2>Solving the problems behind the data.</h2><p class="section-lead">A few examples of the systems I’ve worked on and the technical problems I’ve helped investigate.</p></div></div>
+
+      <article class="project-main">
+        <div class="project-top">
+          <div><div class="project-type">Current work · Integration</div><h3>Salesforce–NetSuite integration modernization</h3><p>I investigate discrepancies across NetSuite, APIs, middleware and Salesforce, then validate corrections against live data and service responses.</p></div>
+          <div class="project-tags"><span class="tag">Salesforce</span><span class="tag">NetSuite</span><span class="tag">REST / SOAP</span><span class="tag">SuiteQL</span><span class="tag">Python</span></div>
+        </div>
+        <div class="project-body">
+          <div class="work-grid">
+            <div class="case-study-copy">
+              <div class="case-study-label">Technical case study</div>
+              <h4>Tracing discrepancies across the integration</h4>
+              <p class="issue-summary">When NetSuite data did not arrive in Salesforce as expected, I investigated the full path rather than treating the symptom as a Salesforce-only issue. This involved comparing SOAP and REST responses, reviewing SuiteQL results and tracing how data was transformed before synchronization.</p>
+              <div class="approach-list">
+                <div class="approach-item"><span class="approach-index">01</span><div><strong>Compare the source responses</strong><p>Review SOAP and REST payloads alongside SuiteQL results to locate missing, inconsistent or differently represented values.</p></div></div>
+                <div class="approach-item"><span class="approach-index">02</span><div><strong>Trace the data path</strong><p>Follow field mapping and transformations through the Python middleware, checking areas such as pricing, rounding, unit conversions and tax amounts.</p></div></div>
+                <div class="approach-item"><span class="approach-index">03</span><div><strong>Validate the correction</strong><p>Verify fixes against live NetSuite data and service responses, then check that the synchronized output is consistent.</p></div></div>
+              </div>
+            </div>
+            <aside class="impact-panel"><h4>Optimization result</h4><div class="impact-numbers">
+              <div class="impact-number"><strong>60 → 46</strong><span>Item and sales order query calls</span></div>
+              <div class="impact-number"><strong>0</strong><span>Output differences after optimization</span></div>
+            </div></aside>
+          </div>
+        </div>
+        <div class="architecture">
+          <div class="architecture-head"><h4>Integration flow · simplified view</h4><span>System-to-system data path</span></div>
+          <div class="flow" aria-label="NetSuite to REST and SOAP APIs to Python middleware to Salesforce">
+            <div class="flow-step"><small>01 · Source</small><strong>NetSuite</strong><span>Records & SuiteQL</span></div><div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><small>02 · Transport</small><strong>REST / SOAP APIs</strong><span>Requests & responses</span></div><div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><small>03 · Processing</small><strong>Python middleware</strong><span>Transformation & validation</span></div><div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><small>04 · Destination</small><strong>Salesforce</strong><span>Records · Apex / LWC</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="other-projects">
+        <article class="mini-project"><span class="project-type">Previous product work</span><h3>Turboboost · SaaS metrics</h3><p>Worked on the Turboboost SaaS metrics product using Apex and LWC, including work involving its Stripe integration.</p><div class="tag-row"><span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">Stripe integration</span></div></article>
+        <article class="mini-project"><span class="project-type">Test automation</span><h3>AI-orchestrated Playwright workflow</h3><p>Contributed to test execution, failure analysis, debugging and test updates through an AI-orchestrated Playwright workflow.</p><div class="tag-row"><span class="tag">Playwright</span><span class="tag">AI-assisted workflow</span><span class="tag">Testing</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-heading"><div class="section-kicker">Career</div><div><h2>Experience & education</h2><p class="section-lead">My path from full-stack development into Salesforce and enterprise integrations.</p></div></div>
+      <div class="timeline">
+        <article class="timeline-item"><div class="timeline-date">NOV 2024 — PRESENT</div><div class="timeline-content"><h3>Software Developer · FormulaQ Solutions Pvt. Ltd.</h3><div class="place">Hyderabad, India</div><p>Develop Salesforce applications with Apex and LWC; contribute to Salesforce–NetSuite integration modernization, Python middleware data transformation, synchronization validation and AI-driven test automation.</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">NOV 2023 — OCT 2024</div><div class="timeline-content"><h3>Software Trainee · FormulaQ Solutions Pvt. Ltd.</h3><div class="place">Hyderabad, India</div><p>Gained hands-on experience in Salesforce administration and development, alongside Python, Django, PostgreSQL and ReactJS.</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">JAN 2023 — JUN 2023</div><div class="timeline-content"><h3>Backend Developer · Localville</h3><div class="place">Bengaluru, India</div><p>Developed backend functionality using PHP and MySQL, with additional work in ReactJS, JavaScript, HTML and CSS.</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">JUL 2022 — JAN 2023</div><div class="timeline-content"><h3>Software Trainee Engineer · Palle Technologies</h3><div class="place">Bengaluru, India</div><p>Completed full-stack development training in C#, ASP.NET MVC, Entity Framework, SQL, HTML, CSS and JavaScript; built a Family Expense Tracker using .NET and Entity Framework.</p></div></article>
+      </div>
+      <div class="education-card"><div class="label">Education</div><div><strong>Bachelor of Engineering · Civil Engineering</strong><span>KLS Vishwanathrao Deshpande Institute of Technology · 2013–2017</span></div></div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-copy"><div class="section-kicker">Contact</div><h2>Let’s talk about building better systems.</h2><p>If you’re hiring for Salesforce development or integration roles, or would like to discuss my work, send me a message.</p><div class="social-links"><a href="https://www.linkedin.com/in/kalpana-patil-87aa0025b/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/PatilKalpana" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+        <form class="contact-form" action="https://formspree.io/f/mjyrbbaq" method="POST">
+          <div class="form-row"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required></div>
+          <div class="form-row"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required></div>
+          <div class="form-row"><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="How can I help?" required></textarea></div>
+          <div class="honeypot" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="_subject" value="New portfolio enquiry">
+          <button class="button form-submit" type="submit">Send message ↗</button>
+          <p class="form-status">The form is designed; submissions will work once your Formspree form endpoint is connected.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><span>Salesforce Developer · Integration</span><span>© <span id="year"></span></span></div></footer>
+<script>
+  const toggle=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.nav');
+  toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);});
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
